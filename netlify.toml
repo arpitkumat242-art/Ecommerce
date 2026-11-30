@@ -1,0 +1,11 @@
+[build]
+  # The static storefront (HTML/CSS/JS) lives in the frontend folder.
+  # The Express API in /backend is hosted separately (see frontend/js/api.js).
+  publish = "frontend"
+
+# Mirror the Express server's fallback: unknown paths load the home page
+# (existing files such as /cart.html are still served normally).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
